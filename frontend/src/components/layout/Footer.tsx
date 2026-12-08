@@ -1,0 +1,88 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { useSettings } from '../../hooks/useSettings';
+
+const Footer: React.FC = () => {
+  const { data: settings } = useSettings();
+  
+  const storeName = settings?.general?.storeName || 'FERREPLAZA GARABITO';
+  const slogan = settings?.general?.slogan || 'SERVICIO Y CALIDAD SIEMPRE';
+  const contactEmail = settings?.general?.contactEmail || '';
+  const supportPhone = settings?.general?.supportPhone || '';
+  const logo = settings?.general?.logoDark || '/Logo_FPG.png';
+
+  return (
+    <footer className="bg-light-surface dark:bg-dark-surface pt-20 pb-10 border-t border-light-border dark:border-white/5 transition-colors duration-500">
+      <div className="container-custom px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
+          {/* Logo & Description */}
+          <div className="lg:col-span-5 space-y-6">
+            <Link to="/" className="flex items-center gap-3">
+              <img 
+                src={logo} 
+                alt={storeName} 
+                className="w-12 h-12 object-contain drop-shadow-[0_0_15px_rgba(242,181,28,0.3)]"
+              />
+              <div className="flex flex-col">
+                <span className="font-poppins font-black text-light-text dark:text-white text-lg leading-none tracking-tight">
+                  {storeName.split(' ')[0]} <span className="text-brand-primary">{storeName.split(' ')[1] || 'Shop'}</span>
+                </span>
+                <span className="text-[10px] font-bold text-slate-400 dark:text-neutral-500 uppercase tracking-[0.2em] mt-1">
+                  República Dominicana
+                </span>
+              </div>
+            </Link>
+            <p className="text-slate-500 dark:text-neutral-400 text-sm leading-relaxed max-w-sm font-medium">
+              {slogan}
+            </p>
+          </div>
+
+          {/* Links Columns */}
+          <div className="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-8">
+            <div>
+              <h4 className="text-[10px] font-black text-slate-400 dark:text-neutral-500 uppercase tracking-[0.3em] mb-6">Tienda</h4>
+              <ul className="space-y-4 text-sm font-bold">
+                <li><Link to="/" className="text-light-text dark:text-neutral-300 hover:text-brand-primary transition-colors">Todos los productos</Link></li>
+                <li><Link to="/?filter=ofertas" className="text-light-text dark:text-neutral-300 hover:text-brand-primary transition-colors">Ofertas</Link></li>
+                <li><Link to="/?sort=nuevo" className="text-light-text dark:text-neutral-300 hover:text-brand-primary transition-colors">Nuevos Ingresos</Link></li>
+                <li><Link to="/marcas" className="text-light-text dark:text-neutral-300 hover:text-brand-primary transition-colors">Marcas</Link></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-[10px] font-black text-slate-400 dark:text-neutral-500 uppercase tracking-[0.3em] mb-6">Soporte</h4>
+              <ul className="space-y-4 text-sm font-bold">
+                <li><Link to="/contacto" className="text-light-text dark:text-neutral-300 hover:text-brand-primary transition-colors">Contacto</Link></li>
+                <li><Link to="/ayuda/envios" className="text-light-text dark:text-neutral-300 hover:text-brand-primary transition-colors">Envíos</Link></li>
+                <li><Link to="/ayuda/devoluciones" className="text-light-text dark:text-neutral-300 hover:text-brand-primary transition-colors">Devoluciones</Link></li>
+                <li><Link to="/ayuda/garantia" className="text-light-text dark:text-neutral-300 hover:text-brand-primary transition-colors">Garantía</Link></li>
+              </ul>
+            </div>
+
+            <div className="col-span-2 md:col-span-1">
+              <h4 className="text-[10px] font-black text-slate-400 dark:text-neutral-500 uppercase tracking-[0.3em] mb-6">Contacto</h4>
+              <ul className="space-y-4 text-sm font-bold">
+                {supportPhone && <li className="text-light-text dark:text-neutral-300">{supportPhone}</li>}
+                {contactEmail && <li className="text-light-text dark:text-neutral-300">{contactEmail}</li>}
+                <li className="text-light-text dark:text-neutral-300">República Dominicana</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="pt-8 border-t border-light-border dark:border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-bold text-slate-400 dark:text-neutral-500 uppercase tracking-widest">
+          <p>© {new Date().getFullYear()} {storeName}. Todos los derechos reservados.</p>
+          <div className="flex items-center gap-2">
+            <span>Hecho por</span>
+            <span className="text-brand-accent">👻️</span>
+            <span>UNICOMICOPTERO</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer; // Updated by Programador Master
+
