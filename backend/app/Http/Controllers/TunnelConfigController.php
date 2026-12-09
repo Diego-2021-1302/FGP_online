@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Redis;
 
 class TunnelConfigController extends Controller
 {
-    private const REDIS_KEY = 'garabito-shop-rd-database-garabito_shop:full_config';
+    private const REDIS_KEY = 'fgponline:full_config';
 
     public function show(): JsonResponse
     {

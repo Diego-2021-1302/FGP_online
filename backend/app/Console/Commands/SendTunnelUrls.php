@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Redis;
 
 class SendTunnelUrls extends Command
 {
+    private const REDIS_KEY = 'fgponline:full_config';
+
     protected $signature = 'app:send-tunnels {backend_url} {frontend_url=N/A}';
     protected $description = 'Synchronizes the Cloudflare backend URL with Redis and Vercel';
 
@@ -28,7 +30,7 @@ class SendTunnelUrls extends Command
 
         $redisStored = false;
         try {
-            Redis::connection('tunnel_config')->set('garabito-shop-rd-database-garabito_shop:full_config', json_encode($config));
+            Redis::connection('tunnel_config')->set(self::REDIS_KEY, json_encode($config));
             $redisStored = true;
             $this->info('[OK] Redis updated.');
         } catch (\Throwable) {

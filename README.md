@@ -70,7 +70,7 @@ Los certificados y la llave privada se mantienen fuera del control de versiones 
 
 ## Redis y URL de Cloudflare
 
-El proyecto guarda la URL efímera del túnel en la clave aislada `garabito-shop-rd-database-garabito_shop:full_config`, que coincide con la clave física mostrada en Upstash. El frontend usa el proxy de Vercel para las llamadas API; este vuelve a consultar Redis y evita conservar URLs de Cloudflare obsoletas en el navegador. Si una petición de lectura encuentra el túnel caído, usa el backend estable configurado como fallback.
+El proyecto guarda la URL efímera del túnel en la clave exclusiva de FGPONLINE `fgponline:full_config`; no lee ni modifica claves de otros proyectos. El frontend usa el proxy de Vercel para las llamadas API; este vuelve a consultar Redis y evita conservar URLs de Cloudflare obsoletas en el navegador. Si una petición de lectura encuentra el túnel caído, usa el backend estable configurado como fallback.
 
 En Vercel, conecta el Redis de este proyecto en Production (y Preview si se usa). El código reconoce las variables estándar de Upstash (`UPSTASH_REDIS_REST_URL` y `UPSTASH_REDIS_REST_TOKEN`) y las de Vercel KV (`KV_REST_API_URL` y `KV_REST_API_TOKEN`); también acepta `GARABITO_UPSTASH_REDIS_REST_URL` y `GARABITO_UPSTASH_REDIS_REST_TOKEN`. No copies variables de otro proyecto.
 

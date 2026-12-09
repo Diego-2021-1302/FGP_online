@@ -1,10 +1,7 @@
 import { Redis as UpstashRedis } from '@upstash/redis';
 import { Redis as IORedis } from 'ioredis';
 
-export const TUNNEL_CONFIG_KEY = 'garabito-shop-rd-database-garabito_shop:full_config';
-export const LEGACY_TUNNEL_CONFIG_KEYS = [
-  'garabito_shop_rd:frontend:full_config',
-] as const;
+export const TUNNEL_CONFIG_KEY = 'fgponline:full_config';
 
 export interface RedisConfigClient {
   get: (key: string) => Promise<unknown>;
@@ -148,20 +145,5 @@ function parseTunnelConfig(value: unknown): TunnelConfig | null {
 }
 
 export async function readTunnelConfig(client: RedisConfigClient): Promise<TunnelConfig | null> {
-  let latest: TunnelConfig | null = null;
-  let latestTimestamp = Number.NEGATIVE_INFINITY;
-
-  for (const key of [TUNNEL_CONFIG_KEY, ...LEGACY_TUNNEL_CONFIG_KEYS]) {
-    const config = parseTunnelConfig(await client.get(key));
-    if (!config) continue;
-
-    const parsedTimestamp = config.updated_at ? Date.parse(config.updated_at) : Number.NEGATIVE_INFINITY;
-    const timestamp = Number.isFinite(parsedTimestamp) ? parsedTimestamp : Number.NEGATIVE_INFINITY;
-    if (!latest || timestamp > latestTimestamp) {
-      latest = config;
-      latestTimestamp = timestamp;
-    }
-  }
-
-  return latest;
+  return parseTunnelConfig(await client.get(TUNNEL_CONFIG_KEY));
 }
