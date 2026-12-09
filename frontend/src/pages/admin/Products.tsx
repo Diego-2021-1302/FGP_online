@@ -104,6 +104,7 @@ const AdminProducts: React.FC = () => {
                 <tr className="bg-slate-50/50 dark:bg-white/[0.02] border-b border-slate-100 dark:border-white/5">
                   <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Producto</th>
                   <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Categoría</th>
+                  <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Tipo</th>
                   <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Precio</th>
                   <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Stock</th>
                   <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Estado</th>
@@ -133,6 +134,11 @@ const AdminProducts: React.FC = () => {
                     <td className="px-8 py-6">
                       <span className="inline-flex items-center px-2 py-1 bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-neutral-400 rounded-lg text-[9px] font-black uppercase">
                         {product.category || 'General'}
+                      </span>
+                    </td>
+                    <td className="px-8 py-6">
+                      <span className="inline-flex items-center rounded-lg bg-brand-primary/10 px-2 py-1 text-[9px] font-black uppercase text-brand-primary">
+                        {product.productType || 'Sin tipo'}
                       </span>
                     </td>
                     <td className="px-8 py-6">

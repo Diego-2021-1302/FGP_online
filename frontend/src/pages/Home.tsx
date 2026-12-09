@@ -61,7 +61,7 @@ const Home: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-light-bg text-light-text transition-colors dark:bg-dark-bg dark:text-dark-text">
+    <div className="min-h-screen text-light-text transition-colors dark:text-dark-text">
       <SEO title="Tienda" description="FERREPLAZA GARABITO — SERVICIO Y CALIDAD SIEMPRE." />
 
       <div className="mx-auto max-w-7xl px-4 pb-28 pt-3 sm:px-6 md:pb-16 md:pt-8">
@@ -70,19 +70,6 @@ const Home: React.FC = () => {
             <div>
               <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Catálogo</h1>
             </div>
-            <button
-              type="button"
-              onClick={() => setIsFilterOpen(true)}
-              className="relative flex h-11 w-11 items-center justify-center rounded-2xl border border-light-border bg-light-surface text-light-text transition-colors hover:border-brand-primary dark:border-white/10 dark:bg-white/5 dark:text-white"
-              aria-label="Abrir filtros"
-            >
-              <SlidersHorizontal size={18} />
-              {activeFilters > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-primary px-1 text-[10px] font-bold text-white">
-                  {activeFilters}
-                </span>
-              )}
-            </button>
           </div>
 
           <form onSubmit={submitSearch} role="search" className="relative">
@@ -149,13 +136,13 @@ const Home: React.FC = () => {
           </div>
 
           {isLoading ? (
-            <div className="grid grid-cols-1 gap-3 min-[375px]:grid-cols-2 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
               {Array.from({ length: 6 }, (_, index) => (
                 <div key={index} className="aspect-[0.76] animate-pulse rounded-2xl bg-slate-200/70 dark:bg-white/5" />
               ))}
             </div>
           ) : products?.length ? (
-            <div className="grid grid-cols-1 items-stretch gap-3 min-[375px]:grid-cols-2 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+            <div className="grid grid-cols-2 items-stretch gap-2 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
               <AnimatePresence mode="popLayout">
                 {products.map((product: any) => (
                   <motion.div

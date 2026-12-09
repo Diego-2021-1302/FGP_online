@@ -19,11 +19,14 @@ import { useCategories, useCreateCategory, useUpdateCategory, useDeleteCategory 
 import type { Category } from '../../hooks/useCategories';
 import { Link, useNavigate } from 'react-router-dom';
 import SEO from '../../components/common/SEO';
+import { isAxiosError } from 'axios';
 
 const AdminCategories: React.FC = () => {
   const navigate = useNavigate();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
+  const [categoryToDelete, setCategoryToDelete] = useState<Category | null>(null);
+  const [replacementCategoryId, setReplacementCategoryId] = useState('');
   const [formData, setFormData] = useState({ name: '', description: '', is_active: true });
   const [searchTerm, setSearchTerm] = useState('');
   
@@ -38,6 +41,9 @@ const AdminCategories: React.FC = () => {
   const filteredCategories = categories?.filter(cat => 
     cat.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
+  const replacementCategories = categoryToDelete
+    ? categories?.filter(category => category.id !== categoryToDelete.id) ?? []
+    : [];
 
   const handleOpenModal = (cat?: Category) => {
     if (cat) {
@@ -71,15 +77,41 @@ const AdminCategories: React.FC = () => {
     }
   };
 
-  const handleDelete = (e: React.MouseEvent, id: number) => {
+  const handleDelete = (e: React.MouseEvent, category: Category) => {
     e.stopPropagation(); // Evita entrar a la carpeta al hacer clic en borrar
-    if (window.confirm('¿Estás seguro? Esta acción borrará la categoría permanentemente.')) {
-      deleteMutation.mutateAsync(id)
-        .then(() => {
-          addNotification('success', 'Categoría eliminada');
-          refetch();
-        })
-        .catch(err => addNotification('error', 'Error al eliminar'));
+    setCategoryToDelete(category);
+    setReplacementCategoryId('');
+  };
+
+  const handleConfirmDelete = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!categoryToDelete) return;
+
+    const productCount = categoryToDelete.products_count ?? 0;
+    const selectedReplacementId = productCount > 0
+      ? Number(replacementCategoryId)
+      : undefined;
+
+    if (productCount > 0 && !selectedReplacementId) return;
+
+    try {
+      const result = await deleteMutation.mutateAsync({
+        id: categoryToDelete.id,
+        replacementCategoryId: selectedReplacementId,
+      });
+      addNotification(
+        'success',
+        result.transferred_products > 0
+          ? `Categoría eliminada y ${result.transferred_products} producto(s) transferido(s).`
+          : 'Categoría eliminada'
+      );
+      setCategoryToDelete(null);
+      setReplacementCategoryId('');
+    } catch (error) {
+      const message = isAxiosError<{ message?: string }>(error)
+        ? error.response?.data?.message
+        : undefined;
+      addNotification('error', message || 'Error al eliminar la categoría');
     }
   };
 
@@ -158,7 +190,7 @@ const AdminCategories: React.FC = () => {
                     <Edit className="w-4 h-4" />
                   </button>
                   <button 
-                    onClick={(e) => handleDelete(e, cat.id)} 
+                    onClick={(e) => handleDelete(e, cat)}
                     className="p-2.5 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-slate-400 hover:text-red-500 hover:border-red-500 transition-all shadow-sm"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -257,6 +289,114 @@ const AdminCategories: React.FC = () => {
                   )}
                   {editingCategory ? 'Actualizar Ficha' : 'Crear Categoría'}
                 </button>
+              </form>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {categoryToDelete && (
+          <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => !deleteMutation.isPending && setCategoryToDelete(null)}
+              className="absolute inset-0 bg-slate-900/60 backdrop-blur-md"
+            />
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0, y: 12 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 12 }}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="delete-category-title"
+              className="relative z-10 w-full max-w-lg overflow-hidden rounded-[32px] border border-slate-200 bg-white p-8 shadow-2xl dark:border-white/10 dark:bg-[#242628]"
+            >
+              <form onSubmit={handleConfirmDelete} className="space-y-6">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h2
+                      id="delete-category-title"
+                      className="text-xl font-black uppercase tracking-tight text-slate-800 dark:text-white"
+                    >
+                      Eliminar categoría
+                    </h2>
+                    <p className="mt-2 text-sm text-slate-500">
+                      Vas a eliminar <strong>{categoryToDelete.name}</strong>.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setCategoryToDelete(null)}
+                    disabled={deleteMutation.isPending}
+                    aria-label="Cerrar"
+                    className="rounded-xl p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50 dark:hover:bg-white/10 dark:hover:text-white"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
+
+                {(categoryToDelete.products_count ?? 0) > 0 ? (
+                  <div className="space-y-3">
+                    <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                      Esta categoría contiene {categoryToDelete.products_count} producto(s).
+                      Selecciona obligatoriamente dónde transferirlos:
+                    </p>
+                    {replacementCategories.length > 0 ? (
+                      <select
+                        required
+                        value={replacementCategoryId}
+                        onChange={(event) => setReplacementCategoryId(event.target.value)}
+                        aria-label="Categoría de destino"
+                        className="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 font-bold text-slate-700 outline-none focus:border-brand-primary focus:ring-4 focus:ring-brand-primary/10 dark:border-white/10 dark:bg-white/5 dark:text-white"
+                      >
+                        <option value="">Selecciona una categoría destino</option>
+                        {replacementCategories.map(category => (
+                            <option key={category.id} value={category.id}>
+                              {category.name}
+                            </option>
+                          ))}
+                      </select>
+                    ) : (
+                      <p className="rounded-2xl bg-amber-50 p-4 text-sm font-semibold text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">
+                        No hay otras categorías disponibles. Crea otra categoría antes de eliminar esta.
+                      </p>
+                    )}
+                  </div>
+                ) : (
+                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                    Esta categoría no tiene productos asignados.
+                  </p>
+                )}
+
+                <div className="flex justify-end gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setCategoryToDelete(null)}
+                    disabled={deleteMutation.isPending}
+                    className="rounded-xl px-5 py-3 text-xs font-black uppercase text-slate-500 transition-colors hover:bg-slate-100 disabled:opacity-50 dark:hover:bg-white/10"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={
+                      deleteMutation.isPending ||
+                      ((categoryToDelete.products_count ?? 0) > 0 &&
+                        (!replacementCategoryId ||
+                          !replacementCategories.some(category =>
+                            category.id === Number(replacementCategoryId) &&
+                            category.id !== categoryToDelete.id
+                          )))
+                    }
+                    className="flex items-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-xs font-black uppercase text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {deleteMutation.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
+                    Eliminar categoría
+                  </button>
+                </div>
               </form>
             </motion.div>
           </div>

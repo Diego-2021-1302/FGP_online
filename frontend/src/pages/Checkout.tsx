@@ -154,14 +154,14 @@ const Checkout: React.FC = () => {
 
   if (isLoadingSettings) {
     return (
-      <div className="h-screen flex items-center justify-center bg-light-bg dark:bg-dark-bg transition-colors duration-500">
+      <div className="flex h-screen items-center justify-center transition-colors duration-500">
         <div className="w-10 h-10 border-2 border-brand-primary border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="bg-light-bg dark:bg-dark-bg text-light-text dark:text-dark-text min-h-screen font-poppins pb-20 pt-32 transition-colors duration-500">
+    <div className="min-h-screen pb-20 pt-32 font-poppins text-light-text transition-colors duration-500 dark:text-dark-text">
       <SEO title="Finalizar Compra" />
       
       <div className="container-custom px-6 max-w-5xl mx-auto">

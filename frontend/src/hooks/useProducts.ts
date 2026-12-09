@@ -5,6 +5,7 @@ import type { Product } from '../types/product';
 interface ProductFilters {
   category?: string;
   category_id?: string | number;
+  product_type_id?: string | number;
   search?: string;
   sort?: string;
   brand?: string | string[];

@@ -109,7 +109,7 @@ const Cart: React.FC = () => {
   };
 
   return (
-    <div className="bg-light-bg dark:bg-dark-bg text-light-text dark:text-dark-text min-h-screen font-poppins pb-32 pt-28 sm:pt-32 selection:bg-brand-primary/30 transition-colors duration-500">
+    <div className="min-h-screen font-poppins pb-32 pt-28 text-light-text transition-colors duration-500 selection:bg-brand-primary/30 dark:text-dark-text sm:pt-32">
       <SEO title="Tu Carrito" />
       
       {/* Visual Depth Background */}

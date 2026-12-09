@@ -55,7 +55,7 @@ const SellerLanding: React.FC = () => {
       />
 
       {/* Hero Section */}
-      <section className="relative py-20 lg:py-32 bg-brand-secondary text-white overflow-hidden">
+      <section className="relative overflow-hidden bg-brand-secondary/65 py-20 text-white lg:py-32">
         <div className="absolute inset-0 z-0">
           <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-[600px] h-[600px] bg-brand-primary/20 rounded-full blur-[120px]" />
           <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/4 w-[400px] h-[400px] bg-blue-400/10 rounded-full blur-[100px]" />
@@ -84,7 +84,7 @@ const SellerLanding: React.FC = () => {
                   Empezar a Vender Gratis
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
-                <button className="px-10 py-4 bg-white/10 hover:bg-white/20 border border-white/20 rounded-premium font-bold transition-all backdrop-blur-md">
+                <button className="px-10 py-4 bg-white/10 hover:bg-white/20 border border-white/20 rounded-premium font-bold transition-all">
                   Hablar con un Experto
                 </button>
               </div>
@@ -94,7 +94,7 @@ const SellerLanding: React.FC = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="py-20 bg-white dark:bg-dark-surface">
+      <section className="app-glass-surface py-20">
         <div className="container-custom">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div className="p-8 card-premium">
@@ -114,7 +114,7 @@ const SellerLanding: React.FC = () => {
       </section>
 
       {/* Benefits Grid */}
-      <section className="py-24 bg-gray-50 dark:bg-neutral-900/50">
+      <section className="app-glass-surface py-24">
         <div className="container-custom">
           <div className="text-center max-w-2xl mx-auto mb-20">
             <h2 className="text-4xl font-poppins font-bold mb-6">¿Por qué elegir Garabito en SDQ?</h2>
@@ -140,7 +140,7 @@ const SellerLanding: React.FC = () => {
       </section>
 
       {/* Steps Section */}
-      <section className="py-24 bg-white dark:bg-dark-surface">
+      <section className="app-glass-surface py-24">
         <div className="container-custom">
           <div className="flex flex-col lg:flex-row gap-16 items-center">
             <div className="lg:w-1/2">
@@ -174,7 +174,7 @@ const SellerLanding: React.FC = () => {
       </section>
 
       {/* Testimonial / Success Story */}
-      <section className="py-24 bg-brand-secondary text-white overflow-hidden relative">
+      <section className="relative overflow-hidden bg-brand-secondary/65 py-24 text-white">
         <div className="container-custom relative z-10">
           <div className="max-w-4xl mx-auto text-center">
             <Store className="w-16 h-16 text-brand-primary mx-auto mb-8 opacity-50" />
@@ -195,7 +195,7 @@ const SellerLanding: React.FC = () => {
       </section>
 
       {/* CTA Final */}
-      <section className="py-24 bg-white dark:bg-dark-surface">
+      <section className="app-glass-surface py-24">
         <div className="container-custom">
           <div className="bg-brand-primary rounded-[3rem] p-12 md:p-20 text-center text-white relative overflow-hidden shadow-[0_40px_80px_-20px_rgba(37,99,235,0.4)]">
             <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />

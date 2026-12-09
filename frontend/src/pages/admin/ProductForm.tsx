@@ -25,11 +25,12 @@ import {
   MapPin,
   Info
 } from 'lucide-react';
-import { useNavigate, useParams, useLocation } from 'react-router-dom';
+import { Link, useNavigate, useParams, useLocation } from 'react-router-dom';
 import { useNotificationStore } from '../../store/useNotificationStore';
 import { useProduct, useCreateProduct, useUpdateProduct } from '../../hooks/useProducts';
 import { useCategories } from '../../hooks/useCategories';
 import { useBrands } from '../../hooks/useBrands';
+import { useProductTypes } from '../../hooks/useProductTypes';
 import type { Brand } from '../../hooks/useBrands';
 import SEO from '../../components/common/SEO';
 import { getAssetUrl } from '../../utils/asset';
@@ -44,10 +45,14 @@ const parseNumber = (val: any) => {
 const productSchema = z.object({
   name: z.string().min(3, 'El nombre es muy corto'),
   description: z.string().min(10, 'La descripción es muy corta'),
-  price: z.preprocess(parseNumber, z.number({ invalid_type_error: 'Ingrese un precio válido' }).min(0.01, 'El precio debe ser mayor a 0')),
+  price: z.preprocess(parseNumber, z.number({
+    required_error: 'Ingrese un precio válido',
+    invalid_type_error: 'Ingrese un precio válido',
+  }).min(0.01, 'El precio debe ser mayor a 0')),
   discount_price: z.preprocess(parseNumber, z.number().optional()),
   cost: z.preprocess(parseNumber, z.number().optional()),
   category_id: z.string().min(1, 'Seleccione una categoría'),
+  product_type_id: z.string().min(1, 'Seleccione un tipo de producto'),
   brand: z.string().optional(),
   brand_id: z.preprocess(parseNumber, z.number().optional()),
   sku: z.string().min(3, 'SKU requerido'),
@@ -79,6 +84,7 @@ const AdminProductForm: React.FC = () => {
   const { data: product, isLoading: isLoadingProduct } = useProduct(id || '');
   const { data: categories } = useCategories({ all: true });
   const { data: brandsData } = useBrands({ all: true });
+  const { data: productTypesData } = useProductTypes({ all: true });
   
   const brands = Array.isArray(brandsData) ? brandsData : [];
   
@@ -97,6 +103,11 @@ const AdminProductForm: React.FC = () => {
     }
   });
 
+  const selectedProductTypeId = watch('product_type_id');
+  const productTypes = (productTypesData ?? []).filter((productType) =>
+    productType.is_active || productType.id.toString() === selectedProductTypeId,
+  );
+
   const currentActive = watch('is_active');
   const currentFeatured = watch('featured');
   const currentIsNew = watch('is_new');
@@ -110,6 +121,7 @@ const AdminProductForm: React.FC = () => {
         discount_price: product.discount_price ?? product.discountPrice ?? undefined,
         cost: product.cost ?? undefined,
         category_id: (product.category_id ?? product.categoryId)?.toString() || '',
+        product_type_id: (product.product_type_id ?? product.productTypeId)?.toString() || '',
         brand: product.brand || '',
         brand_id: product.brand_id ?? product.brandId ?? undefined,
         sku: product.sku,
@@ -324,8 +336,9 @@ const AdminProductForm: React.FC = () => {
                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Precio Público *</label>
                 <div className="relative">
                   <span className="absolute left-5 top-1/2 -translate-y-1/2 text-brand-primary font-black">RD$</span>
-                  <input type="number" step="0.01" {...register('price')} className={`w-full bg-slate-100 dark:bg-white/5 border-2 rounded-[20px] p-5 pl-16 outline-none dark:text-white font-black text-xl text-brand-primary ${errors.price ? 'border-red-500' : 'border-transparent'}`} />
+                  <input type="number" step="0.01" {...register('price')} aria-invalid={Boolean(errors.price)} className={`w-full bg-slate-100 dark:bg-white/5 border-2 rounded-[20px] p-5 pl-16 outline-none dark:text-white font-black text-xl text-brand-primary ${errors.price ? 'border-red-500' : 'border-transparent'}`} />
                 </div>
+                {errors.price && <p className="text-[10px] font-bold text-red-500">{errors.price.message}</p>}
               </div>
 
               <div className="grid gap-3">
@@ -345,7 +358,8 @@ const AdminProductForm: React.FC = () => {
             <div className="space-y-6">
               <div className="grid gap-3">
                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Código SKU *</label>
-                <input {...register('sku')} placeholder="SKU-001" className={`w-full bg-slate-100 dark:bg-white/5 border-2 rounded-[20px] p-5 outline-none uppercase font-mono font-bold dark:text-white ${errors.sku ? 'border-red-500' : 'border-transparent'}`} />
+                <input {...register('sku')} placeholder="SKU-001" aria-invalid={Boolean(errors.sku)} className={`w-full bg-slate-100 dark:bg-white/5 border-2 rounded-[20px] p-5 outline-none uppercase font-mono font-bold dark:text-white ${errors.sku ? 'border-red-500' : 'border-transparent'}`} />
+                {errors.sku && <p className="text-[10px] font-bold text-red-500">{errors.sku.message}</p>}
               </div>
               <div className="grid grid-cols-2 gap-4">
                  <div className="grid gap-3">
@@ -366,17 +380,37 @@ const AdminProductForm: React.FC = () => {
             </h4>
             <div className="space-y-6">
               <div className="grid gap-3">
+                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Tipo de Producto *</label>
+                <select
+                  {...register('product_type_id')}
+                  className={`w-full bg-slate-50 dark:bg-white/5 border-2 rounded-[20px] p-5 outline-none dark:text-white font-bold appearance-none cursor-pointer ${errors.product_type_id ? 'border-red-500' : 'border-transparent'}`}
+                >
+                  <option value="">Seleccionar tipo...</option>
+                  {productTypes.map((productType) => (
+                    <option key={productType.id} value={productType.id.toString()}>
+                      {productType.name}{productType.is_active ? '' : ' (Inactivo)'}
+                    </option>
+                  ))}
+                </select>
+                {errors.product_type_id && <p className="text-[10px] font-bold text-red-500">{errors.product_type_id.message}</p>}
+                <Link to="/admin/tipos-producto" className="text-[10px] font-bold text-brand-primary hover:underline">
+                  Administrar tipos de producto
+                </Link>
+              </div>
+
+              <div className="grid gap-3">
                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Categoría *</label>
-                <select {...register('category_id')} className={`w-full bg-slate-50 dark:bg-white/5 border-2 rounded-[20px] p-5 outline-none dark:text-white font-bold appearance-none cursor-pointer ${errors.category_id ? 'border-red-500' : 'border-transparent'}`}>
+                <select {...register('category_id')} aria-invalid={Boolean(errors.category_id)} className={`w-full bg-slate-50 dark:bg-white/5 border-2 rounded-[20px] p-5 outline-none dark:text-white font-bold appearance-none cursor-pointer ${errors.category_id ? 'border-red-500' : 'border-transparent'}`}>
                   <option value="">Seleccionar...</option>
                   {categories?.map((c: any) => (
                     <option key={c.id} value={c.id.toString()}>{c.name}</option>
                   ))}
                 </select>
+                {errors.category_id && <p className="text-[10px] font-bold text-red-500">{errors.category_id.message}</p>}
               </div>
 
               <div className="grid gap-3">
-                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Marca *</label>
+                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Marca</label>
                 <select 
                   onChange={(e) => {
                     const brand = brands.find(b => b.id.toString() === e.target.value);

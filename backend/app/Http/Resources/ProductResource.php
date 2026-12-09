@@ -26,6 +26,8 @@ class ProductResource extends JsonResource
             'discountPrice' => $this->discount_price ? (float) $this->discount_price : null,
             'category' => $this->category ? $this->category->name : 'General',
             'categoryId' => $this->category_id,
+            'productType' => $this->productType?->name,
+            'productTypeId' => $this->product_type_id,
             'rating' => (float) $this->rating,
             'reviewsCount' => (int) $this->reviews_count,
             'images' => $this->relationLoaded('images')

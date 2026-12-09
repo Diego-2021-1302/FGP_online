@@ -234,7 +234,7 @@ const AnimatedNetworkBackground: React.FC = () => {
         }
       }
 
-      context.strokeStyle = 'rgb(27, 79, 114)';
+      context.strokeStyle = 'rgb(150, 99, 0)';
       context.lineWidth = 1;
 
       for (let bucketIndex = 0; bucketIndex < lineBuckets.length; bucketIndex += 1) {

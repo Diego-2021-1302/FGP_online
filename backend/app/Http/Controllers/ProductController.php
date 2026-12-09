@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Validation\ValidationException;
 
 class ProductController extends Controller
 {
@@ -35,7 +36,7 @@ class ProductController extends Controller
 
             $isAdmin = $request->has('admin') && ($request->admin === 'true' || $request->admin === true);
 
-            $query = Product::with(['category', 'brandRelation', 'primaryImage', 'mainProvider']);
+            $query = Product::with(['category', 'productType', 'brandRelation', 'primaryImage', 'mainProvider']);
 
             if (!$isAdmin) {
                 $query->where('is_active', true);
@@ -63,6 +64,10 @@ class ProductController extends Controller
                 }
             }
 
+            if ($request->filled('category_id')) {
+                $query->where('category_id', $request->category_id);
+            }
+
             // Filtro por marca
             if ($request->filled('brand')) {
                 $brands = $request->brand;
@@ -71,6 +76,14 @@ class ProductController extends Controller
                 } else {
                     $query->where('brand', $brands);
                 }
+            }
+
+            if ($request->filled('brand_id')) {
+                $query->where('brand_id', $request->brand_id);
+            }
+
+            if ($request->filled('product_type_id')) {
+                $query->where('product_type_id', $request->product_type_id);
             }
 
             // Ordenamiento por defecto: Precio Ascendente si no se especifica
@@ -105,7 +118,7 @@ class ProductController extends Controller
     public function show(int|string $id)
     {
         try {
-            $query = Product::with(['images', 'variants', 'reviews.user', 'category', 'brandRelation', 'mainProvider']);
+            $query = Product::with(['images', 'variants', 'reviews.user', 'category', 'productType', 'brandRelation', 'mainProvider']);
             $product = is_numeric($id) ? $query->findOrFail($id) : $query->where('slug', $id)->firstOrFail();
             return new ProductResource($product);
         } catch (\Exception $e) {
@@ -128,6 +141,7 @@ class ProductController extends Controller
                 'discount_price' => 'nullable|numeric|min:0',
                 'cost' => 'nullable|numeric|min:0',
                 'category_id' => 'required|exists:categories,id',
+                'product_type_id' => 'required|exists:product_types,id',
                 'sku' => 'required|string|max:255|unique:products,sku',
                 'barcode' => 'nullable|string|max:255',
                 'internal_code' => 'nullable|string|max:255',
@@ -168,7 +182,9 @@ class ProductController extends Controller
                 }
             }
 
-            return new ProductResource($product->load(['category', 'brandRelation', 'images', 'mainProvider']));
+            return new ProductResource($product->load(['category', 'productType', 'brandRelation', 'images', 'mainProvider']));
+        } catch (ValidationException $e) {
+            throw $e;
         } catch (\Exception $e) {
             Log::error("Error in ProductController@store: " . $e->getMessage());
             return response()->json(['error' => 'Error al crear el producto'], 500);
@@ -192,6 +208,7 @@ class ProductController extends Controller
                 'discount_price' => 'sometimes|nullable|numeric|min:0',
                 'cost' => 'sometimes|nullable|numeric|min:0',
                 'category_id' => 'sometimes|exists:categories,id',
+                'product_type_id' => 'sometimes|required|exists:product_types,id',
                 'sku' => 'sometimes|string|max:255|unique:products,sku,' . $id,
                 'barcode' => 'sometimes|nullable|string|max:255',
                 'internal_code' => 'sometimes|nullable|string|max:255',
@@ -232,7 +249,9 @@ class ProductController extends Controller
                 }
             }
 
-            return new ProductResource($product->load(['category', 'brandRelation', 'images', 'mainProvider']));
+            return new ProductResource($product->load(['category', 'productType', 'brandRelation', 'images', 'mainProvider']));
+        } catch (ValidationException $e) {
+            throw $e;
         } catch (\Exception $e) {
             Log::error("Error in ProductController@update: " . $e->getMessage());
             return response()->json(['error' => 'Error al actualizar el producto'], 500);
@@ -285,7 +304,7 @@ class ProductController extends Controller
             }
             $products = Product::where('is_active', true)
                 ->where('featured', true)
-                ->with(['category', 'brandRelation', 'primaryImage', 'mainProvider'])
+                ->with(['category', 'productType', 'brandRelation', 'primaryImage', 'mainProvider'])
                 ->orderBy('updated_at', 'desc')
                 ->limit(12)
                 ->get();

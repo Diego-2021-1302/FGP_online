@@ -39,7 +39,7 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className="login-page relative isolate flex h-screen h-[100dvh] min-h-0 items-center justify-center overflow-hidden bg-[#040711] px-3 font-poppins text-white sm:px-6">
+    <div className="login-page relative isolate flex h-screen h-[100dvh] min-h-0 items-center justify-center overflow-hidden bg-dark-bg/55 px-3 font-poppins text-white sm:px-6">
       <SEO title="Iniciar Sesión" description="Accede a tu cuenta de FERREPLAZA GARABITO." />
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -52,7 +52,7 @@ const Login: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         className="login-panel relative z-10 w-full max-w-[400px]"
       >
-        <div className="login-card relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-slate-950/45 px-5 py-5 shadow-[0_30px_100px_-35px_rgba(255,176,0,0.4)] backdrop-blur-2xl sm:rounded-[2.25rem] sm:px-10 sm:py-10">
+        <div className="login-card relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-slate-950/35 px-5 py-5 shadow-[0_30px_100px_-35px_rgba(255,176,0,0.4)] sm:rounded-[2.25rem] sm:px-10 sm:py-10">
           <div className="absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-amber-300/80 to-transparent" />
 
           <header className="login-header mb-6 flex flex-col items-center text-center sm:mb-9">

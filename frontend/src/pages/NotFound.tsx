@@ -6,7 +6,7 @@ import SEO from '../components/common/SEO';
 
 const NotFound: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#191A1B] text-white flex flex-col items-center justify-center p-6 text-center font-poppins">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-dark-bg/75 p-6 text-center font-poppins text-white backdrop-blur-sm">
       <SEO title="Página No Encontrada" />
       
       <motion.div

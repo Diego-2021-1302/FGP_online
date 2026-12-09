@@ -27,6 +27,7 @@ class Product extends Model
         'last_purchase_at',
         'last_sale_at',
         'category_id',
+        'product_type_id',
         'main_provider_id',
         'stock_quantity',
         'reserved_stock',
@@ -101,6 +102,11 @@ class Product extends Model
     public function category()
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function productType()
+    {
+        return $this->belongsTo(ProductType::class);
     }
 
     public function brandRelation()

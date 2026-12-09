@@ -18,6 +18,7 @@ import {
   Briefcase,
   ClipboardList,
   Award,
+  Layers,
   Wallet,
   MessageSquare,
   Bell
@@ -79,6 +80,7 @@ const AdminLayout: React.FC = () => {
       title: 'Administración del Sitio',
       items: [
         { name: 'Productos', icon: <Package className="w-5 h-5" />, path: '/admin/productos', permission: 'products' },
+        { name: 'Tipos de Producto', icon: <Layers className="w-5 h-5" />, path: '/admin/tipos-producto', permission: 'products' },
         { name: 'Categorías', icon: <Tag className="w-5 h-5" />, path: '/admin/categorias', permission: 'products' },
         { name: 'Marcas', icon: <Award className="w-5 h-5" />, path: '/admin/marcas', permission: 'products' },
         { name: 'Inventario', icon: <Boxes className="w-5 h-5" />, path: '/admin/inventario', permission: 'inventory' },
@@ -135,7 +137,7 @@ const AdminLayout: React.FC = () => {
   );
 
   return (
-    <div className="flex h-screen bg-light-bg dark:bg-dark-bg overflow-hidden font-poppins transition-colors duration-500">
+    <div className="app-glass-surface flex h-screen overflow-hidden font-poppins transition-colors duration-500">
       <AnimatePresence>
         {isMobile && isSidebarOpen && (
           <motion.button
@@ -286,7 +288,7 @@ const AdminLayout: React.FC = () => {
         </main>
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-[80] border-t border-light-border bg-light-surface/95 px-3 pt-2 backdrop-blur-xl dark:border-white/10 dark:bg-dark-bg/95 lg:hidden [padding-bottom:calc(0.5rem+env(safe-area-inset-bottom))]">
+      <nav className="fixed inset-x-0 bottom-0 z-[80] border-t border-light-border bg-light-surface/75 px-3 pt-2 dark:border-white/10 dark:bg-dark-bg/75 lg:hidden [padding-bottom:calc(0.5rem+env(safe-area-inset-bottom))]">
         <div className="mx-auto flex max-w-lg items-center justify-around">
           {quickNavItems.map((item) => {
             const active = location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);

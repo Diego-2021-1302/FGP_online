@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
   User, 
-  Search, 
   ShoppingCart,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -25,14 +24,6 @@ const Navbar: React.FC = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const query = (e.currentTarget.elements.namedItem('search') as HTMLInputElement).value;
-    if (query.trim()) {
-      navigate(`/?q=${encodeURIComponent(query)}`);
-    }
-  };
 
   return (
     <nav className={`fixed top-0 z-[110] w-full border-b transition-all duration-300 ${
@@ -60,17 +51,6 @@ const Navbar: React.FC = () => {
               </span>
             </div>
           </Link>
-
-          {/* DESKTOP SEARCH - Minimalist */}
-          <form onSubmit={handleSearch} className="relative hidden max-w-lg flex-1 group lg:flex">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-brand-primary transition-colors" />
-            <input 
-              name="search"
-              type="text" 
-              placeholder="BUSCAR PRODUCTOS..."
-              className="input-minimal pl-12 text-[10px] font-bold tracking-widest uppercase"
-            />
-          </form>
 
           {/* ACTIONS */}
           <div className="flex items-center gap-2 sm:gap-4">

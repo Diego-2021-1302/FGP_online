@@ -114,7 +114,7 @@ const UserPayment: React.FC = () => {
 
   if (isLoadingOrder || isLoadingSettings) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 min-h-[60vh] bg-light-bg dark:bg-dark-bg transition-colors duration-500">
+      <div className="flex min-h-[60vh] flex-col items-center justify-center py-20 transition-colors duration-500">
         <Loader2 className="w-12 h-12 animate-spin text-brand-primary mb-4" />
         <p className="text-slate-400 dark:text-white/40 font-black uppercase tracking-[0.3em] text-[10px]">Configurando Pago Seguro...</p>
       </div>
@@ -123,7 +123,7 @@ const UserPayment: React.FC = () => {
 
   if (error || !order) {
     return (
-      <div className="text-center py-20 min-h-[60vh] bg-light-bg dark:bg-dark-bg flex flex-col items-center justify-center transition-colors duration-500">
+      <div className="flex min-h-[60vh] flex-col items-center justify-center py-20 text-center transition-colors duration-500">
         <AlertCircle className="w-16 h-16 text-red-500 mb-6" />
         <h2 className="text-2xl font-black text-light-text dark:text-white uppercase tracking-tight">Pedido no encontrado</h2>
         <Link to="/cuenta/pedidos" className="mt-8 px-10 py-4 bg-brand-primary text-white rounded-full font-black text-xs uppercase tracking-widest">Volver a mis pedidos</Link>
@@ -132,7 +132,7 @@ const UserPayment: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-light-bg dark:bg-dark-bg text-light-text dark:text-white font-poppins selection:bg-brand-primary/30 relative overflow-hidden pb-20 transition-colors duration-500">
+    <div className="relative min-h-screen overflow-hidden pb-20 font-poppins text-light-text transition-colors duration-500 selection:bg-brand-primary/30 dark:text-white">
       <SEO title={`Pagar Pedido #${order.order_number}`} />
 
       {/* Decoración de fondo */}

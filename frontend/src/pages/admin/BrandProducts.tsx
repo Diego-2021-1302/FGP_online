@@ -10,10 +10,11 @@ import {
   CheckCircle2,
   EyeOff,
   AlertCircle,
-  Folder
+  Layers
 } from 'lucide-react';
 import { useProducts, useDeleteProduct } from '../../hooks/useProducts';
 import { useBrands } from '../../hooks/useBrands';
+import type { Product } from '../../types/product';
 import { useNotificationStore } from '../../store/useNotificationStore';
 import { motion } from 'framer-motion';
 import SEO from '../../components/common/SEO';
@@ -50,12 +51,12 @@ const BrandProducts: React.FC = () => {
   };
 
   const groupedProducts = useMemo(() => {
-    if (!products) return {};
-    return products.reduce((acc: any, product: any) => {
-      const catName = product.category || 'Sin Categoría';
-      if (!acc[catName]) acc[catName] = [];
-      acc[catName].push(product);
-      return acc;
+    if (!Array.isArray(products)) return {};
+    return products.reduce<Record<string, Product[]>>((groups, product: Product) => {
+      const productType = product.productType || 'Sin tipo';
+      if (!groups[productType]) groups[productType] = [];
+      groups[productType].push(product);
+      return groups;
     }, {});
   }, [products]);
 
@@ -130,14 +131,14 @@ const BrandProducts: React.FC = () => {
         </div>
       ) : (
         <div className="space-y-12">
-          {Object.entries(groupedProducts).map(([category, products]: [string, any]) => (
-            <section key={category} className="space-y-6">
+          {Object.entries(groupedProducts).map(([productType, products]) => (
+            <section key={productType} className="space-y-6">
               <div className="flex items-center gap-3 px-4">
                 <div className="w-10 h-10 bg-brand-primary/10 rounded-xl flex items-center justify-center text-brand-primary">
-                  <Folder className="w-5 h-5" />
+                  <Layers className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black text-slate-800 dark:text-white uppercase tracking-tight">{category}</h2>
+                  <h2 className="text-xl font-black text-slate-800 dark:text-white uppercase tracking-tight">{productType}</h2>
                   <p className="text-[10px] text-slate-400 font-black uppercase tracking-widest">{products.length} productos disponibles</p>
                 </div>
               </div>

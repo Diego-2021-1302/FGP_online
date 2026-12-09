@@ -23,7 +23,7 @@ const BottomNav: React.FC = () => {
   ];
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-[100] border-t border-light-border bg-light-surface/95 px-5 pt-2 backdrop-blur-xl dark:border-white/10 dark:bg-dark-bg/95 [padding-bottom:calc(0.5rem+env(safe-area-inset-bottom))]">
+    <nav className="fixed inset-x-0 bottom-0 z-[100] border-t border-light-border bg-light-surface/75 px-5 pt-2 dark:border-white/10 dark:bg-dark-bg/75 [padding-bottom:calc(0.5rem+env(safe-area-inset-bottom))]">
       <div className="mx-auto flex max-w-lg items-center justify-between">
         {navItems.map((item) => {
           const itemPath = item.path.split('#')[0];

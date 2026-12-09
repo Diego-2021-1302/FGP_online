@@ -39,6 +39,7 @@ const UserMessaging = lazy(() => import('./pages/user/Messaging'));
 const AdminDashboard = lazy(() => import('./pages/admin/Dashboard'));
 const AdminProducts = lazy(() => import('./pages/admin/Products'));
 const AdminProductForm = lazy(() => import('./pages/admin/ProductForm'));
+const AdminProductTypes = lazy(() => import('./pages/admin/ProductTypes'));
 const AdminInventory = lazy(() => import('./pages/admin/Inventory'));
 const AdminOrders = lazy(() => import('./pages/admin/Orders'));
 const AdminOrderDetail = lazy(() => import('./pages/admin/OrderDetail'));
@@ -78,9 +79,11 @@ const AnimatedRoutes = () => {
   const location = useLocation();
   
   return (
-    <>
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
+    <div className="app-scene">
+      <AnimatedNetworkBackground />
+      <div className="app-content-layer">
+        <AnimatePresence mode="wait">
+          <Routes location={location} key={location.pathname}>
         <Route path="/login" element={<Login />} />
         <Route path="/registro" element={<Register />} />
         
@@ -129,6 +132,7 @@ const AnimatedRoutes = () => {
           <Route path="productos" element={<AdminProducts />} />
           <Route path="productos/nuevo" element={<AdminProductForm />} />
           <Route path="productos/editar/:id" element={<AdminProductForm />} />
+          <Route path="tipos-producto" element={<AdminProductTypes />} />
           <Route path="inventario" element={<AdminInventory />} />
           <Route path="almacenes" element={<AdminWarehouses />} />
           <Route path="inventario/documentos" element={<AdminInventoryDocuments />} />
@@ -159,10 +163,10 @@ const AnimatedRoutes = () => {
 
         {/* Default Redirection */}
         <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </AnimatePresence>
-    {location.pathname !== '/' && <AnimatedNetworkBackground />}
-    </>
+          </Routes>
+        </AnimatePresence>
+      </div>
+    </div>
   );
 };
 

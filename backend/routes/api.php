@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\BrandController;
+use App\Http\Controllers\ProductTypeController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\OrderController;
@@ -54,6 +55,7 @@ Route::middleware('throttle:api')->group(function () {
 
     Route::get('/brands', [BrandController::class, 'index']);
     Route::get('/brands/{id}', [BrandController::class, 'show']);
+    Route::get('/product-types', [ProductTypeController::class, 'index']);
 
     Route::post('/coupons/validate', [CouponController::class, 'validateCoupon']);
     Route::get('/products/{productId}/reviews', [ReviewController::class, 'index']);
@@ -126,6 +128,11 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::post('/admin/brands', [BrandController::class, 'store']);
         Route::put('/admin/brands/{brand}', [BrandController::class, 'update']);
         Route::delete('/admin/brands/{brand}', [BrandController::class, 'destroy']);
+
+        Route::post('/admin/product-types', [ProductTypeController::class, 'store']);
+        Route::get('/admin/product-types', [ProductTypeController::class, 'adminIndex']);
+        Route::put('/admin/product-types/{id}', [ProductTypeController::class, 'update']);
+        Route::delete('/admin/product-types/{id}', [ProductTypeController::class, 'destroy']);
 
         Route::get('/admin/coupons', [CouponController::class, 'index']);
         Route::post('/admin/coupons', [CouponController::class, 'store']);

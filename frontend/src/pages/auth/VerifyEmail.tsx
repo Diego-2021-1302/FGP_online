@@ -47,7 +47,7 @@ const VerifyEmail = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#191A1B] text-white flex items-center justify-center p-6 relative overflow-hidden font-poppins">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-dark-bg/50 p-6 font-poppins text-white">
       <SEO title="Verificar Correo" />
 
       {/* Background Effects */}
@@ -67,7 +67,7 @@ const VerifyEmail = () => {
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-md relative z-10"
       >
-        <div className="bg-[#191A1B]/80 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] p-10 shadow-2xl relative overflow-hidden text-center">
+        <div className="bg-dark-bg/55 border border-white/10 rounded-[2.5rem] p-10 shadow-2xl relative overflow-hidden text-center">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-px bg-gradient-to-r from-transparent via-brand-primary to-transparent" />
           
           <div className="flex flex-col items-center mb-8">

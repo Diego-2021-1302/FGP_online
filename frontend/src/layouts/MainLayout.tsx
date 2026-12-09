@@ -6,7 +6,7 @@ import BottomNav from '../components/layout/BottomNav';
 
 const MainLayout: React.FC = () => {
   return (
-    <div className="flex flex-col min-h-screen bg-light-bg dark:bg-dark-bg transition-colors duration-500">
+    <div className="app-glass-surface flex min-h-screen flex-col transition-colors duration-500">
       <Navbar />
       
       {/* 

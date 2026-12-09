@@ -18,7 +18,11 @@ export type Product = {
   price: number;
   discountPrice?: number;
   category: string;
+  categoryId?: string | number;
+  productType?: string | null;
+  productTypeId?: string | number | null;
   brand: string;
+  isActive?: boolean;
   rating: number;
   reviewsCount: number;
   images: string[];

@@ -87,7 +87,7 @@ const ProductDetails: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="h-screen flex items-center justify-center bg-light-bg dark:bg-dark-bg">
+      <div className="flex h-screen items-center justify-center">
         <div className="w-10 h-10 border-2 border-brand-primary border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -95,7 +95,7 @@ const ProductDetails: React.FC = () => {
 
   if (error || !product) {
     return (
-      <div className="min-h-screen bg-light-bg dark:bg-dark-bg text-light-text dark:text-dark-text flex flex-col items-center justify-center p-6 text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center p-6 text-center text-light-text dark:text-dark-text">
         <h2 className="text-3xl font-black mb-4 uppercase">Producto no disponible</h2>
         <Link to="/" className="text-brand-primary font-bold flex items-center gap-2 hover:underline uppercase text-xs tracking-widest">
           <ArrowLeft className="w-4 h-4" /> Volver al catálogo
@@ -128,7 +128,7 @@ const ProductDetails: React.FC = () => {
   };
 
   return (
-    <div className="bg-light-bg dark:bg-dark-bg text-light-text dark:text-dark-text min-h-screen font-poppins pt-24 pb-20 selection:bg-brand-primary/30 transition-colors duration-500">
+    <div className="min-h-screen pt-24 pb-20 font-poppins text-light-text transition-colors duration-500 selection:bg-brand-primary/30 dark:text-dark-text">
       <SEO 
         title={product.name}
         description={product.description} 
@@ -270,7 +270,7 @@ const ProductDetails: React.FC = () => {
 
             {/* Mobile Sticky Bar - Visible only on mobile and when authenticated */}
             {isAuthenticated && (
-              <div className="md:hidden fixed bottom-0 left-0 right-0 p-4 bg-light-bg/80 dark:bg-dark-bg/80 backdrop-blur-xl border-t border-light-border dark:border-white/10 z-[100] flex items-center gap-4">
+              <div className="md:hidden fixed bottom-0 left-0 right-0 p-4 bg-light-bg/65 dark:bg-dark-bg/65 border-t border-light-border dark:border-white/10 z-[100] flex items-center gap-4">
                 <div className="flex-1">
                     <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Total</p>
                     <p className="text-xl font-black text-light-text dark:text-dark-text">RD$ {(quantity * (product.discountPrice || product.price)).toLocaleString()}</p>

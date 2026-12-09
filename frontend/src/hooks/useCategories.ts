@@ -50,6 +50,8 @@ export const useUpdateCategory = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['categories'] });
+      queryClient.invalidateQueries({ queryKey: ['products'] });
+      queryClient.invalidateQueries({ queryKey: ['product'] });
     },
   });
 };
@@ -57,11 +59,24 @@ export const useUpdateCategory = () => {
 export const useDeleteCategory = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (id: number | string) => {
-      await api.delete(`/admin/categories/${id}`);
+    mutationFn: async ({ id, replacementCategoryId }: {
+      id: number | string;
+      replacementCategoryId?: number;
+    }) => {
+      const { data } = await api.delete<{
+        message: string;
+        transferred_products: number;
+      }>(`/admin/categories/${id}`, {
+        data: replacementCategoryId
+          ? { replacement_category_id: replacementCategoryId }
+          : {},
+      });
+      return data;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['categories'] });
+      queryClient.invalidateQueries({ queryKey: ['products'] });
+      queryClient.invalidateQueries({ queryKey: ['product'] });
     },
   });
 };

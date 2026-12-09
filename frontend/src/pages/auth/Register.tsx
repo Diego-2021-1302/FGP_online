@@ -75,7 +75,7 @@ const Register: React.FC = () => {
   const storeName = settings?.general?.storeName || 'FERREPLAZA GARABITO';
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#191A1B] p-6 relative overflow-hidden font-poppins selection:bg-brand-primary/30 text-white">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-dark-bg/50 p-6 font-poppins text-white selection:bg-brand-primary/30">
       <SEO title="Registro" />
       
       {/* Cinematic Background */}
@@ -106,7 +106,7 @@ const Register: React.FC = () => {
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="max-w-[550px] w-full relative z-10"
       >
-        <div className="bg-[#0F172A]/40 backdrop-blur-[50px] border border-white/10 p-10 md:p-14 rounded-[3rem] shadow-[0_32px_120px_-24px_rgba(0,0,0,0.8)] text-center relative overflow-hidden group">
+        <div className="bg-[#0F172A]/30 border border-white/10 p-10 md:p-14 rounded-[3rem] shadow-[0_32px_120px_-24px_rgba(0,0,0,0.8)] text-center relative overflow-hidden group">
           <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-brand-primary/30 to-transparent" />
           
           <div className="mb-10 flex flex-col items-center relative">
