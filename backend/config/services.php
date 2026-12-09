@@ -36,7 +36,8 @@ return [
     ],
 
     'garabito' => [
-        'config_sync_token' => env('GARABITO_CONFIG_SYNC_TOKEN'),
+        'frontend_url' => env('FGPONLINE_FRONTEND_URL', env('GARABITO_FRONTEND_URL')),
+        'config_sync_token' => env('FGPONLINE_CONFIG_SYNC_TOKEN', env('GARABITO_CONFIG_SYNC_TOKEN')),
     ],
 
 ];

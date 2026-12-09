@@ -1,15 +1,24 @@
 $root = $PSScriptRoot
 $backendPort = 8051
 $frontendPort = 5191
-$frontendUrl = $env:GARABITO_FRONTEND_URL
+$frontendUrl = $env:FGPONLINE_FRONTEND_URL
+if ([string]::IsNullOrWhiteSpace($frontendUrl)) {
+    $frontendUrl = $env:GARABITO_FRONTEND_URL
+}
 if ([string]::IsNullOrWhiteSpace($frontendUrl)) {
     $backendEnv = Join-Path $root 'backend\.env'
     if (Test-Path $backendEnv) {
-        foreach ($line in Get-Content $backendEnv) {
-            if ($line -match '^\s*GARABITO_FRONTEND_URL\s*=\s*(.*?)\s*$') {
-                $frontendUrl = $matches[1].Trim().Trim('"').Trim("'")
-                break
-            }
+        $backendEnvLines = Get-Content $backendEnv
+        $frontendUrlLine = $backendEnvLines |
+            Where-Object { $_ -match '^\s*FGPONLINE_FRONTEND_URL\s*=' } |
+            Select-Object -First 1
+        if (-not $frontendUrlLine) {
+            $frontendUrlLine = $backendEnvLines |
+                Where-Object { $_ -match '^\s*GARABITO_FRONTEND_URL\s*=' } |
+                Select-Object -First 1
+        }
+        if ($frontendUrlLine -match '^\s*(?:FGPONLINE_FRONTEND_URL|GARABITO_FRONTEND_URL)\s*=\s*(.*?)\s*$') {
+            $frontendUrl = $matches[1].Trim().Trim('"').Trim("'")
         }
     }
 }

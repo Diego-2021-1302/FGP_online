@@ -15,6 +15,9 @@ class SendTunnelUrls extends Command
     {
         $backend = rtrim(trim((string) $this->argument('backend_url')), '/');
         $frontend = trim((string) $this->argument('frontend_url'));
+        if ($frontend === '' || $frontend === 'N/A') {
+            $frontend = trim((string) config('services.garabito.frontend_url', ''));
+        }
         $frontend = $frontend === '' || $frontend === 'N/A' ? '' : rtrim($frontend, '/');
 
         $config = [

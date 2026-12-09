@@ -54,7 +54,7 @@ return [
 
     'url' => env('APP_URL', 'http://localhost:8051'),
 
-    'frontend_url' => env('FRONTEND_URL', 'http://localhost:5191'),
+    'frontend_url' => env('FGPONLINE_FRONTEND_URL', env('FRONTEND_URL', 'http://localhost:5191')),
 
     /*
     |--------------------------------------------------------------------------

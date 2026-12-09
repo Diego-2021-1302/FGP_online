@@ -10,8 +10,14 @@ import {
 
 const FALLBACK_API_URL = 'https://garabito-shop-rd.onrender.com';
 
+function getConfigSyncToken(): string {
+  return process.env.FGPONLINE_CONFIG_SYNC_TOKEN
+    || process.env.GARABITO_CONFIG_SYNC_TOKEN
+    || '';
+}
+
 function hasValidSyncToken(req: VercelRequest): boolean {
-  const expected = process.env.GARABITO_CONFIG_SYNC_TOKEN;
+  const expected = getConfigSyncToken();
   const authorization = req.headers.authorization;
   const provided = Array.isArray(authorization) ? authorization[0] : authorization;
   const token = provided?.startsWith('Bearer ') ? provided.slice(7) : '';
@@ -30,7 +36,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method === 'POST' && !hasValidSyncToken(req)) {
-    return res.status(process.env.GARABITO_CONFIG_SYNC_TOKEN ? 401 : 503)
+    return res.status(getConfigSyncToken() ? 401 : 503)
       .json({ error: 'Authorized config sync is required' });
   }
   if (req.method !== 'GET' && req.method !== 'POST') {
